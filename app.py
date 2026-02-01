@@ -14,7 +14,7 @@ os.makedirs(REPORT_FOLDER, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {"csv", "xlsx"}
 
-# 👉 CHANGE THIS if your wkhtmltopdf path is different
+#  CHANGE THIS if your wkhtmltopdf path is different
 WKHTML_PATH = r"C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe"
 config = pdfkit.configuration(wkhtmltopdf=WKHTML_PATH)
 
@@ -155,6 +155,10 @@ def download(filename):
 
 
 if __name__ == "__main__":
-     app.run(host="0.0.0.0", port=10000)
+    import os
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
+
 
 
