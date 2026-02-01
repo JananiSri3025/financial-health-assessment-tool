@@ -5,7 +5,7 @@ import pdfkit
 from datetime import datetime
 
 app = Flask(__name__)
-
+config = pdfkit.configuration()
 UPLOAD_FOLDER = "uploads"
 REPORT_FOLDER = "reports"
 
@@ -15,8 +15,8 @@ os.makedirs(REPORT_FOLDER, exist_ok=True)
 ALLOWED_EXTENSIONS = {"csv", "xlsx"}
 
 #  CHANGE THIS if your wkhtmltopdf path is different
-WKHTML_PATH = r"C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe"
-config = pdfkit.configuration(wkhtmltopdf=WKHTML_PATH)
+#WKHTML_PATH = r"C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe"
+#config = pdfkit.configuration(wkhtmltopdf=WKHTML_PATH)
 
 
 def allowed_file(filename):
@@ -158,6 +158,7 @@ if __name__ == "__main__":
     import os
     port = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
+
 
 
 
